@@ -9,9 +9,9 @@ local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local PMouse = game:GetService("Players").LocalPlayer:GetMouse()
 
-if player.UserId ~= 6207483769 then
-	player:Kick("Ты не тот, кто ищет")
-end
+--if player.UserId ~= 6207483769 then
+--	player:Kick("Ты не тот, кто ищет")
+--end
 
 local GUI = player.PlayerGui:GetChildren()
 local SG = nil
@@ -41,10 +41,6 @@ end
 --	print("Тайлера здесь нет...")
 --	IS = true
 --end
-
-if SG:FindFirstChild("Yabukvalinodextermorganbillybutcherbrianmouserantonchuguncapitanclark") then
-	
-end
 	
 local FRAME = Instance.new("Frame",SG)
 local CornerFrame = Instance.new("UICorner",FRAME)
@@ -54,6 +50,8 @@ local ClarkButton = Instance.new("TextButton",FRAME)
 local ClarkText = Instance.new("TextLabel",FRAME)
 local IYButton = Instance.new("TextButton",FRAME)
 local IYText = Instance.new("TextLabel",FRAME)
+local TPButton = Instance.new("TextButton",FRAME)
+local TPText = Instance.new("TextLabel",FRAME)
 local CloseButton = Instance.new("TextButton",FRAME)
 local SettingsButton = Instance.new("TextButton",FRAME)
 local DANE2 = Instance.new("TextButton",FRAME)
@@ -65,47 +63,62 @@ local KeyButton3 = Instance.new("TextButton",settingsFrame)
 local TextKey1 = Instance.new("TextLabel",settingsFrame)
 local TextKey2 = Instance.new("TextLabel",settingsFrame)
 local TextKey3 = Instance.new("TextLabel",settingsFrame)
+local GOTO = Instance.new("Frame",FRAME)
+local GC = Instance.new("UICorner",GOTO)
+local refreshButton = Instance.new("TextButton",GOTO)
+local scrollFrame = Instance.new("ScrollingFrame",GOTO)
 
-local R = Instance.new("AdGui",game.ReplicatedStorage)
-R.Name = "Yabukvalinodextermorganbillybutcherbrianmouserantonchuguncapitanclark"
-
-FRAME.Size = UDim2.new(0, 114, 0, 262)
+FRAME.Size = UDim2.new(0, 263, 0, 262)
 FRAME.Position = UDim2.new(0.07, -100, 0.723, -50)
 FRAME.BackgroundColor3 = Color3.new(0, 0, 0)
 FRAME.BackgroundTransparency = 0.5
 FRAME.ZIndex = 99
 FRAME.AnchorPoint = Vector2.new(0, 0)
 FRAME.Name = "Yabukvalinodextermorganbillybutcherbrianmouserantonchuguncapitanclark"
-ClarkText.Size = UDim2.new(0, 80, 0, 34)
-ClarkText.Position = UDim2.new(0.15, 0, 0.145, 0)
+ClarkText.Size = UDim2.new(0, 80, 0, 33)
+ClarkText.Position = UDim2.new(0.084, 0, 0.141, 0)
 ClarkText.BackgroundTransparency = 1
 ClarkText.TextColor3 = Color3.new(1, 1, 1)
 ClarkText.Text = "Capitan Clark"
 ClarkText.ZIndex = 99
 ClarkText.TextScaled = true
 ClarkButton.Size = UDim2.new(0, 100, 0, 50)
-ClarkButton.Position = UDim2.new(0.05, 0, 0.289, 0)
+ClarkButton.Position = UDim2.new(0.05, 0, 0.27, 0)
 ClarkButton.BackgroundColor3 = Color3.new(0, 0, 0)
 ClarkButton.TextColor3 = Color3.new(1, 1, 1)
 ClarkButton.BackgroundTransparency = 0.5
 ClarkButton.ZIndex = 99
 ClarkButton.Text = "OFF"
-IYText.Size = UDim2.new(0, 80, 0, 34)
-IYText.Position = UDim2.new(0.15, 0, 0.496, 0)
+IYText.Size = UDim2.new(0, 80, 0, 33)
+IYText.Position = UDim2.new(0.084, 0, 0.496, 0)
 IYText.BackgroundTransparency = 1
 IYText.TextColor3 = Color3.new(1, 1, 0.9)
 IYText.Text = "Infinity Yield"
 IYText.ZIndex = 99
 IYText.TextScaled = true
 IYButton.Size = UDim2.new(0, 100, 0, 50)
-IYButton.Position = UDim2.new(0.05, 0, 0.65, 0)
+IYButton.Position = UDim2.new(0.05, 0, 0.619, 0)
 IYButton.BackgroundColor3 = Color3.new(0, 0, 0)
 IYButton.TextColor3 = Color3.new(1, 1, 1)
 IYButton.BackgroundTransparency = 0.5
 IYButton.ZIndex = 99
 IYButton.Text = "OPEN"
-SettingsButton.Size = UDim2.new(0, 100, 0, 23)
-SettingsButton.Position = UDim2.new(0.044, 0, 0.886, 0)
+TPText.Size = UDim2.new(0, 80, 0, 34)
+TPText.Position = UDim2.new(0.578, 0, 0.141, 0)
+TPText.BackgroundTransparency = 1
+TPText.TextColor3 = Color3.new(1, 1, 1)
+TPText.Text = "Goto PLR"
+TPText.ZIndex = 99
+TPText.TextScaled = true
+TPButton.Size = UDim2.new(0, 100, 0, 50)
+TPButton.Position = UDim2.new(0.544, 0, 0.27, 0)
+TPButton.BackgroundColor3 = Color3.new(0, 0, 0)
+TPButton.TextColor3 = Color3.new(1, 1, 1)
+TPButton.BackgroundTransparency = 0.5
+TPButton.ZIndex = 99
+TPButton.Text = "OPEN"
+SettingsButton.Size = UDim2.new(0, 246, 0, 23)
+SettingsButton.Position = UDim2.new(0.029, 0, 0.886, 0)
 SettingsButton.TextColor3 = Color3.new(1, 1, 1)
 SettingsButton.BackgroundColor3 = Color3.new(0, 0, 0)
 SettingsButton.BackgroundTransparency = 0.5
@@ -117,13 +130,13 @@ DANE.Position = UDim2.new(0, 0, 0, 0)
 DANE.BackgroundColor3 = Color3.new(0, 0, 0)
 DANE.BackgroundTransparency = 0.5
 DANE.TextColor3 = Color3.new(1, 1, 1)
-DANE.Text = "Типа Shadow? V0.26"
+DANE.Text = "Типа Shadow? V0.27"
 DANE.ZIndex = 99
 DANE.TextSize = 11
 DANE.Font = Enum.Font.Arimo
 DANE.TextYAlignment = Enum.TextYAlignment.Bottom
 CloseButton.Size = UDim2.new(0, 22, 0, 22)
-CloseButton.Position = UDim2.new(0.796, 0, 0, 0)
+CloseButton.Position = UDim2.new(0.914, 0, 0, 0)
 CloseButton.TextColor3 = Color3.new(1, 1, 1)
 CloseButton.BackgroundTransparency = 1
 CloseButton.ZIndex = 101
@@ -171,7 +184,7 @@ KeyButton1.Position = UDim2.new(0.759, 0, 0.06, 0)
 KeyButton1.BackgroundColor3 = Color3.new(0, 0, 0)
 KeyButton1.BackgroundTransparency = 0.5
 KeyButton1.TextColor3 = Color3.new(1, 1, 1)
-KeyButton1.Text = "E"
+KeyButton1.Text = "R"
 KeyButton1.ZIndex = 99
 KeyButton1.TextSize = 14
 KeyButton1.Font = Enum.Font.Arimo
@@ -180,7 +193,7 @@ KeyButton2.Position = UDim2.new(0.759, 0, 0.372, 0)
 KeyButton2.BackgroundColor3 = Color3.new(0, 0, 0)
 KeyButton2.BackgroundTransparency = 0.5
 KeyButton2.TextColor3 = Color3.new(1, 1, 1)
-KeyButton2.Text = "R"
+KeyButton2.Text = "F"
 KeyButton2.ZIndex = 99
 KeyButton2.TextSize = 14
 KeyButton2.Font = Enum.Font.Arimo
@@ -193,6 +206,29 @@ KeyButton3.Text = "Q"
 KeyButton3.ZIndex = 99
 KeyButton3.TextSize = 14
 KeyButton3.Font = Enum.Font.Arimo
+GOTO.Size = UDim2.new(0, 180, 0, 400)
+GOTO.Position = UDim2.new(-0.738, 0, 0.019, 0)
+GOTO.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+GOTO.BackgroundTransparency = 0.5
+GOTO.ZIndex = 99
+GOTO.Visible = false
+refreshButton.Size = UDim2.new(1, -10, 0, 30)
+refreshButton.Position = UDim2.new(0, 5, 0, 35)
+refreshButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+refreshButton.BackgroundTransparency = 0.5
+refreshButton.Text = "Refresh"
+refreshButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+refreshButton.TextSize = 10
+refreshButton.ZIndex = 99
+refreshButton.BorderSizePixel = 1
+refreshButton.BorderColor3 = Color3.fromRGB(27, 42, 53)
+scrollFrame.Size = UDim2.new(1, -10, 1, -80)
+scrollFrame.Position = UDim2.new(0, 5, 0, 70)
+scrollFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+scrollFrame.BackgroundTransparency = 0.5
+scrollFrame.BorderSizePixel = 0
+scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollFrame.ScrollBarThickness = 8
 
 local WALK_EMOTE_ID = 71303649590318
 local IDLE_EMOTE_ID  = 106270389630163
@@ -202,6 +238,8 @@ local Q_EMOTE_IDS = {
 	102398806058636,
 	114386008104939
 }
+
+local playerButtons = {}
 
 local isCustom = false
 local walkTrack, idleTrack, PunchTrack = nil, nil, nil
@@ -215,9 +253,86 @@ local MIA = false
 local dragOffset = Vector2.new(0, 0)
 local IB = true
 local key = nil
-local Key1 = Enum.KeyCode.E
-local Key2 = Enum.KeyCode.R
+local Key1 = Enum.KeyCode.R
+local Key2 = Enum.KeyCode.F
 local Key3 = Enum.KeyCode.Q
+
+local function getPlayersList()
+	local result = {}
+	for _, plr in ipairs(Players:GetPlayers()) do
+		-- Исключаем себя (опционально)
+		if plr ~= player then
+			table.insert(result, plr.Name)
+		end
+	end
+	return result
+end
+
+local function getRoot(character)
+	return character and character:FindFirstChild("HumanoidRootPart")
+end
+
+local function refreshPlayerList()
+	-- Удаляем старые кнопки
+	for _, btn in ipairs(playerButtons) do
+		btn:Destroy()
+	end
+	playerButtons = {}
+
+	-- Получаем имена игроков (можно включить себя, убрав условие в getPlayersList)
+	local names = getPlayersList()
+	table.sort(names) -- сортировка по алфавиту
+
+	local yOffset = 0
+	local buttonHeight = 30
+	local spacing = 4
+
+	for _, name in ipairs(names) do
+		local btn = Instance.new("TextButton")
+		btn.Size = UDim2.new(1, 0, 0, buttonHeight)
+		btn.Position = UDim2.new(0, 0, 0, yOffset)
+		btn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+		btn.BackgroundTransparency = 0.5
+		btn.Text = name
+		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.Font = Enum.Font.Gotham
+		btn.TextSize = 18
+		btn.BorderSizePixel = 1
+		btn.BorderColor3 = Color3.fromRGB(27, 42, 53)
+		btn.Parent = scrollFrame
+
+		-- Обработчик клика – телепортация к этому игроку
+		btn.MouseButton1Click:Connect(function()
+			local targetPlayer = Players:FindFirstChild(name)
+			if not targetPlayer then return end
+
+			local character = player.Character
+			local targetCharacter = targetPlayer.Character
+			if not character or not targetCharacter then return end
+
+			-- Ваша логика телепортации (адаптирована)
+			local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+			if humanoid and humanoid.SeatPart then
+				humanoid.Sit = false
+				task.wait(0.1)
+			end
+
+			local root = getRoot(character)
+			local targetRoot = getRoot(targetCharacter)
+			if root and targetRoot then
+				-- Телепортируем себя рядом с целью
+				root.CFrame = targetRoot.CFrame * CFrame.new(3, 1, 0)
+			end
+		end)
+
+		table.insert(playerButtons, btn)
+		yOffset = yOffset + buttonHeight + spacing
+	end
+
+	-- Обновляем размер прокрутки
+	scrollFrame.CanvasSize = UDim2.new(0, 0, 0, yOffset - spacing + 10)
+end
+
 
 local function urlToId(animationId)
 	animationId = string.gsub(animationId, "http://www%.roblox%.com/asset/%?id=", "")
@@ -513,7 +628,10 @@ DANE2.MouseButton1Down:Connect(function() MIA = true end)
 ClarkButton.MouseButton1Click:Connect(Clark)
 RunService.RenderStepped:Connect(Drag)
 IYButton.MouseButton1Click:Connect(function() loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))() end)
-
+refreshButton.MouseButton1Click:Connect(refreshPlayerList)
+Players.PlayerAdded:Connect(refreshPlayerList)
+Players.PlayerRemoving:Connect(refreshPlayerList)
+TPButton.MouseButton1Click:Connect(function() if GOTO.Visible then GOTO.Visible = false else GOTO.Visible = true end end)
 
 KeyButton1.MouseButton1Click:Connect(function()
 	KeyButton1.Text = "..."
@@ -541,7 +659,6 @@ end)
 
 CloseButton.MouseButton1Click:Connect(function()
 	if IS then SG:Destroy() end
-	R:Destroy()
 	FRAME:Destroy()
 	script:Destroy()
 end)
@@ -555,3 +672,5 @@ player.CharacterAdded:Connect(function()
 		IS = true
 	end
 end)
+
+refreshPlayerList()
