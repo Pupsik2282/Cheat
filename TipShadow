@@ -41,7 +41,7 @@ end
 --	print("Тайлера здесь нет...")
 --	IS = true
 --end
-	
+
 local FRAME = Instance.new("Frame",SG)
 local CornerFrame = Instance.new("UICorner",FRAME)
 local DANE = Instance.new("TextLabel",FRAME)
@@ -130,7 +130,7 @@ DANE.Position = UDim2.new(0, 0, 0, 0)
 DANE.BackgroundColor3 = Color3.new(0, 0, 0)
 DANE.BackgroundTransparency = 0.5
 DANE.TextColor3 = Color3.new(1, 1, 1)
-DANE.Text = "Типа Shadow? V0.27"
+DANE.Text = "Типа Shadow? V0.29"
 DANE.ZIndex = 99
 DANE.TextSize = 11
 DANE.Font = Enum.Font.Arimo
@@ -235,7 +235,7 @@ local IDLE_EMOTE_ID  = 106270389630163
 local PUNCH_EMOTE_ID = 71586913372400
 
 local Q_EMOTE_IDS = {
-	102398806058636,
+	114960417673090,
 	114386008104939
 }
 
@@ -256,6 +256,9 @@ local key = nil
 local Key1 = Enum.KeyCode.R
 local Key2 = Enum.KeyCode.F
 local Key3 = Enum.KeyCode.Q
+local NoclipParts = {}
+local Noclipping = nil
+local Clip = true
 
 local function getPlayersList()
 	local result = {}
@@ -445,6 +448,7 @@ local function setupCharacter(character)
 	walkTrack = animator:LoadAnimation(walkAnim)
 	walkTrack.Looped = true
 	walkTrack.Priority = Enum.AnimationPriority.Action
+	walkTrack:AdjustSpeed(6)
 
 	local idleAnim = Instance.new("Animation")
 	idleAnim.AnimationId = "rbxassetid://" .. idleAnimId
@@ -469,6 +473,36 @@ end
 player.CharacterAdded:Connect(setupCharacter)
 if player.Character then setupCharacter(player.Character) end
 
+local Noclip = function()
+	pcall(function() Noclipping:Disconnect() end)
+	Clip = false
+	task.wait(0.1)
+	NoclipParts = {}
+	Noclipping = RunService.Stepped:Connect(function()
+		if Clip == false and player.Character ~= nil then
+			for _, child in pairs(player.Character:GetDescendants()) do
+				if child:IsA("BasePart") and child.CanCollide == true then
+					--and child.Name ~= floatName
+					child.CanCollide = false
+					NoclipParts[child] = true
+				end
+			end
+		end
+	end)
+end
+
+local Clip = function()
+	pcall(function() Noclipping:Disconnect() end)
+	Clip = true
+	task.wait(0.1)
+	for child, _ in pairs(NoclipParts) do
+		if typeof(child) == "Instance" and child:IsA("BasePart") and child.Parent then
+			child.CanCollide = true
+		end
+	end
+	NoclipParts = {}
+end
+
 local function Clark()
 	if not walkTrack or not idleTrack then
 		return
@@ -478,8 +512,9 @@ local function Clark()
 	end
 	isCustom = not isCustom
 	if isCustom then
+		Noclip()
 		ClarkButton.Text = "ON"
-		humanoid.WalkSpeed = 5
+		humanoid.WalkSpeed = 20
 		if runningConnection then runningConnection:Disconnect() end
 		runningConnection = humanoid.Running:Connect(function(speed)
 			if speed > 0 then
@@ -498,6 +533,7 @@ local function Clark()
 			walkTrack:Stop()
 		end
 	else
+		Clip()
 		ClarkButton.Text = "OFF"
 		if runningConnection then
 			runningConnection:Disconnect()
